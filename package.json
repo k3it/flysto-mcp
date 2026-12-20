@@ -1,13 +1,14 @@
 {
   "name": "flysto-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "MCP server for the FlySto Public API: query flights, upload avionics logs, review flags",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "tsc --watch",
-    "prepare": "tsc"
+    "prepare": "tsc",
+    "test": "tsc && node --test test/*.test.mjs"
   },
   "keywords": [
     "mcp",
