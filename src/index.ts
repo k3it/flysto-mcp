@@ -90,7 +90,7 @@ server.registerTool(
       from_date: z.string().optional().describe("Start date, yyyy-MM-dd or yyyy-MM-ddTHHmmss"),
       to_date: z.string().optional().describe("End date, yyyy-MM-dd or yyyy-MM-ddTHHmmss"),
       type: z.enum(["all", "engine-started", "flight", "a2b"]).optional().describe("Log type. Default flight."),
-      airports: z.string().optional().describe("Airport codes in uppercase, optional from:/to: prefixes, comma separated. Example: from:2W2,to:KMRB"),
+      airports: z.string().optional().describe("Airport codes in uppercase, optional from:/to: prefixes, comma separated. Example: from:KDEN,to:KASE"),
       aircraft: z.string().optional().describe("Aircraft or aircraft group IDs (from flysto_list_aircraft), comma separated"),
       models: z.string().optional().describe("Aircraft model IDs, comma separated; prefix * for custom models"),
       crew: z.string().optional().describe("Crew filter: 1 | 1|2 (OR) | 1,2 (AND) | 1:2 (member 1 in role 2)"),

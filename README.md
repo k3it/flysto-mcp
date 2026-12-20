@@ -92,10 +92,10 @@ The API only returns logs whose aircraft and original file are in your own accou
 ## Example prompts
 
 - "Upload the new logs from /Volumes/G3X/data_log and tell me what flights FlySto created."
-- "List my flights in the last 30 days out of 2W2 and show any Yellow or Red flags."
+- "List my flights in the last 30 days out of KDEN and show any Yellow or Red flags."
 - "For my last flight, summarize CHT, EGT and oil temperature from the original G3X log."
 - "Go through unreviewed flags from this week, explain each one, and mark the false alarms as excluded after I confirm."
-- "Tag all flights between KMRB and 2W2 this month as 'commute'."
+- "Tag all flights between KDEN and KASE this month as 'commute'."
 
 ## Notes
 
