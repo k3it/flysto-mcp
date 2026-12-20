@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "flysto": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/index.mjs"
+      ],
+      "env": {
+        "FLYSTO_API_TOKEN": "${user_config.api_token}",
+        "FLYSTO_READ_ONLY": "${user_config.read_only}"
+      }
+    }
+  }
+}

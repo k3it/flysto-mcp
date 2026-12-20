@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.k3it/flysto-mcp",
+  "title": "FlySto Logs (unofficial)",
+  "description": "Unofficial: query FlySto flights, upload avionics logs, summarize engine data, review flags",
+  "repository": {
+    "url": "https://github.com/k3it/flysto-mcp",
+    "source": "github"
+  },
+  "version": "0.3.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "flysto-mcp",
+      "version": "0.3.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "FLYSTO_API_TOKEN",
+          "description": "FlySto API token",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "FLYSTO_READ_ONLY",
+          "description": "Set to 1 to hide upload and edit tools",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import { compactLog } from "./format.js";
 import { isZip, zipOne, unzipFiles, bytesToText, textToBytes } from "./logfile.js";
 import { parseLayout, trimAfter, latestTime, summarize } from "./csvlog.js";
 
-const VERSION = "0.2.0";
+const VERSION = "0.3.0";
 const READ_ONLY = /^(1|true|yes)$/i.test(process.env.FLYSTO_READ_ONLY ?? "");
 
 if (!process.env.FLYSTO_API_TOKEN) {

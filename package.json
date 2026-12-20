@@ -1,6 +1,6 @@
 {
   "name": "flysto-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "MCP server for the FlySto Public API: query flights, upload avionics logs, review flags",
   "main": "dist/index.js",
   "scripts": {
@@ -8,7 +8,8 @@
     "start": "node dist/index.js",
     "dev": "tsc --watch",
     "prepare": "tsc",
-    "test": "tsc && node --test test/*.test.mjs"
+    "test": "tsc && node --test test/*.test.mjs",
+    "build:bundles": "node scripts/build-bundles.mjs"
   },
   "keywords": [
     "mcp",
@@ -25,7 +26,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
     "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
     "typescript": "^7.1.2"
   },
   "type": "module",
@@ -41,5 +44,6 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/k3it/flysto-mcp"
-  }
+  },
+  "mcpName": "io.github.k3it/flysto-mcp"
 }

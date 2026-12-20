@@ -1,0 +1,137 @@
+{
+  "manifest_version": "0.3",
+  "name": "flysto-mcp",
+  "display_name": "FlySto Logs (unofficial)",
+  "version": "0.3.0",
+  "description": "Query FlySto flights, upload avionics logs, summarize engine data and review flags (unofficial)",
+  "long_description": "Unofficial community extension for the FlySto Public API. Not made or endorsed by FlySto. Needs your own FlySto account and API token.",
+  "author": {
+    "name": "k3it",
+    "url": "https://github.com/k3it"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/k3it/flysto-mcp"
+  },
+  "homepage": "https://github.com/k3it/flysto-mcp",
+  "documentation": "https://github.com/k3it/flysto-mcp#readme",
+  "support": "https://github.com/k3it/flysto-mcp/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": [
+    "flysto",
+    "aviation",
+    "flight log",
+    "garmin",
+    "dynon"
+  ],
+  "privacy_policies": [
+    "https://github.com/k3it/flysto-mcp#privacy-policy"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs"
+      ],
+      "env": {
+        "FLYSTO_API_TOKEN": "${user_config.api_token}",
+        "FLYSTO_READ_ONLY": "${user_config.read_only}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "flysto_list_logs",
+      "description": "List FlySto logs"
+    },
+    {
+      "name": "flysto_get_log",
+      "description": "Get one FlySto log"
+    },
+    {
+      "name": "flysto_list_aircraft",
+      "description": "List aircraft"
+    },
+    {
+      "name": "flysto_list_crew",
+      "description": "List crew"
+    },
+    {
+      "name": "flysto_check_upload",
+      "description": "Check upload processing"
+    },
+    {
+      "name": "flysto_summarize_flight_data",
+      "description": "Summarize recorded data for a flight"
+    },
+    {
+      "name": "flysto_download_log_file",
+      "description": "Download an original log file"
+    },
+    {
+      "name": "flysto_upload_log",
+      "description": "Upload a log file"
+    },
+    {
+      "name": "flysto_upload_folder",
+      "description": "Upload new log files from a folder"
+    },
+    {
+      "name": "flysto_set_log_tags",
+      "description": "Replace a log's tags"
+    },
+    {
+      "name": "flysto_set_log_remarks",
+      "description": "Replace a log's remarks"
+    },
+    {
+      "name": "flysto_set_log_value",
+      "description": "Set a weight, fuel or total value"
+    },
+    {
+      "name": "flysto_set_log_crew",
+      "description": "Replace a log's crew"
+    },
+    {
+      "name": "flysto_set_flag_status",
+      "description": "Set a flag's review status"
+    },
+    {
+      "name": "flysto_set_flag_remarks",
+      "description": "Replace a flag's remarks"
+    },
+    {
+      "name": "flysto_set_flag_tags",
+      "description": "Replace a flag's tags"
+    }
+  ],
+  "user_config": {
+    "api_token": {
+      "type": "string",
+      "title": "FlySto API token",
+      "description": "Create one at https://www.flysto.net/account/api with only the permissions you need",
+      "sensitive": true,
+      "required": true
+    },
+    "read_only": {
+      "type": "boolean",
+      "title": "Read-only",
+      "description": "Hide all upload and edit tools",
+      "default": false,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18"
+    }
+  }
+}

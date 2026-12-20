@@ -1,0 +1,14 @@
+{
+  "name": "flysto",
+  "owner": {
+    "name": "k3it"
+  },
+  "plugins": [
+    {
+      "name": "flysto-logs",
+      "source": "./plugin",
+      "description": "Query FlySto flights, upload avionics logs, summarize engine data and review flags (unofficial)"
+    }
+  ],
+  "description": "Community FlySto plugin (unofficial)"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "flysto-logs",
+  "displayName": "FlySto Logs (unofficial)",
+  "version": "0.3.0",
+  "description": "Query FlySto flights, upload avionics logs, summarize engine data and review flags (unofficial)",
+  "author": {
+    "name": "k3it",
+    "url": "https://github.com/k3it"
+  },
+  "homepage": "https://github.com/k3it/flysto-mcp",
+  "repository": "https://github.com/k3it/flysto-mcp",
+  "license": "MIT",
+  "userConfig": {
+    "api_token": {
+      "type": "string",
+      "title": "FlySto API token",
+      "description": "Create one at https://www.flysto.net/account/api with only the permissions you need",
+      "sensitive": true,
+      "required": true
+    },
+    "read_only": {
+      "type": "boolean",
+      "title": "Read-only",
+      "description": "Hide all upload and edit tools",
+      "default": false
+    }
+  }
+}

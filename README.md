@@ -2,7 +2,9 @@
 
 An [MCP](https://modelcontextprotocol.io) server for the [FlySto](https://www.flysto.net) Public API. It lets Claude (or any MCP client) query your flights, upload avionics logs, summarize engine data and review flags in your FlySto account.
 
-Status: v0.2, early. The FlySto Public API itself is an early preview, so endpoints may change.
+**Unofficial.** This is a community project, not made or endorsed by FlySto.
+
+Status: v0.3, early. The FlySto Public API itself is an early preview, so endpoints may change.
 
 API reference: [FlySto Public API docs](https://flysto.youtrack.cloud/articles/CS-A-5) and [Swagger](https://www.flysto.net/public-api/swagger).
 
@@ -65,7 +67,22 @@ Garmin G3X and G1000 logs (one flight per file, local time plus `UTCOfst`) work 
 
    For a read-only setup, give the token only the read permissions and set `FLYSTO_READ_ONLY=1`.
 
-2. Build:
+2. Install one of these ways.
+
+**Claude Desktop extension.** Download `flysto-mcp.mcpb` from the [latest release](https://github.com/k3it/flysto-mcp/releases/latest), double-click it, and paste your token when asked.
+
+**Claude Code plugin.**
+
+```
+/plugin marketplace add k3it/flysto-mcp
+/plugin install flysto-logs@flysto
+```
+
+**From npm** (not published yet), in any MCP client: command `npx`, arguments `-y flysto-mcp@0.3.0`, with `FLYSTO_API_TOKEN` in the environment.
+
+### From source
+
+Build:
 
    ```sh
    git clone https://github.com/k3it/flysto-mcp.git
@@ -74,7 +91,7 @@ Garmin G3X and G1000 logs (one flight per file, local time plus `UTCOfst`) work 
    npm run build
    ```
 
-3. Add it to Claude Desktop (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS):
+Then add it to Claude Desktop (`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS):
 
    ```json
    {
@@ -127,6 +144,7 @@ Garmin G3X and G1000 logs (one flight per file, local time plus `UTCOfst`) work 
 ```sh
 npm install
 npm test   # builds, then runs the tests in test/ (synthetic data only)
+npm run build:bundles   # plugin/server/index.mjs and build/flysto-mcp.mcpb
 ```
 
 ## Roadmap
