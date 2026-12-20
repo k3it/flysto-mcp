@@ -1,0 +1,44 @@
+{
+  "name": "flysto-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the FlySto Public API: query flights, upload avionics logs, review flags",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "prepare": "tsc"
+  },
+  "keywords": [
+    "mcp",
+    "flysto",
+    "aviation",
+    "garmin",
+    "g3x"
+  ],
+  "author": "k3it",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "fflate": "^0.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "type": "module",
+  "bin": {
+    "flysto-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/k3it/flysto-mcp"
+  }
+}
